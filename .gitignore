@@ -1,0 +1,21 @@
+# Data (download from GEO, see data/README.md)
+data/*
+!data/README.md
+*.h5ad
+*.mtx
+*.tar.gz
+
+# CASSIA working files (summaries are copied into results/tables)
+notebooks/cassia_run_*
+notebooks/*.csv
+notebooks/*.json
+
+# Secrets
+.env
+*.key
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
