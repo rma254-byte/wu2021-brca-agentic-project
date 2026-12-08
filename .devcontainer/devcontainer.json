@@ -5,7 +5,7 @@
 {
   "name": "BME 6120 Project 4",
   "image": "python:3.12-bookworm",
-  "hostRequirements": { "memory": "32gb" },
+  "hostRequirements": { "memory": "16gb" },
 
   // Dev Container Features install at build time, before anyone opens a terminal.
   "features": {
