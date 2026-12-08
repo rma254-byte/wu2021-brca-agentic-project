@@ -4,7 +4,7 @@ This repository does two things with the public single-cell data from
 
 > Wu, S.Z., Al-Eryani, G., Roden, D.L. *et al.* A single-cell and spatially resolved atlas of human breast cancers. *Nature Genetics* **53**, 1334-1347 (2021). https://doi.org/10.1038/s41588-021-00911-1
 
-1. **Reproduces Fig. 1a and 1b** (integrated UMAP of all cells and canonical marker expression) in Python, following the paper's Methods and the authors' own code.
+1. **Reproduces Fig. 1a-c** (integrated UMAP of all cells, canonical marker expression, and tumor-level cell-type proportions) in Python, following the paper's Methods and the authors' own code.
 2. **Benchmarks two LLM annotation tools, CyteType and CASSIA,** against the authors' cell-type labels, which serve as the expert reference.
 
 ## Repository layout
@@ -38,7 +38,7 @@ jupyter lab                              # run notebooks/01 then notebooks/02 fr
 
 Notebook 01 needs roughly 16 GB of RAM and takes 10 to 30 minutes. Notebook 02 needs a CyteType API key and an OpenRouter API key (for CASSIA). Both are read from the environment variables `CYTETYPE_API_KEY` and `OPENROUTER_API_KEY` if set, otherwise the notebook prompts for them. Keys are never written to disk.
 
-## Part 1: Fig. 1a and 1b
+## Part 1: Fig. 1a-c
 
 ### Pipeline
 
@@ -74,7 +74,7 @@ Parameters come from the paper's Methods and from the authors' repository ([Swar
 
   Neither difference mislabels any cell. CCA weighted the shared proliferation program more heavily; Harmony kept lineage identity.
 
-Figures: `results/figures/fig1a_umap_celltypes`, `fig1b_marker_umaps`, `integration_check`. Tables: `results/tables/mesenchymal_island_purity.csv`, `cycling_cells_by_lineage.csv`, `run_summary.csv`.
+Figures: `results/figures/fig1a_umap_celltypes`, `fig1b_marker_umaps`, `fig1c_tumor_compositions`, `integration_check`. Tables: `results/tables/fig1c_tumor_compositions.csv`, `mesenchymal_island_purity.csv`, `cycling_cells_by_lineage.csv`, `run_summary.csv`.
 
 ## Part 2: CyteType and CASSIA vs the paper
 
