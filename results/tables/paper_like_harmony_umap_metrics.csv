@@ -1,0 +1,4 @@
+setting,harmony_dimensions,graph_dimensions,epithelial_mesenchymal_directed_edge_fraction,endothelial_mesenchymal_directed_edge_fraction,mean_neighbor_tumor_mix_fraction
+Baseline: Harmony 20 / graph 20,20,20,0.014817532669131552,0.0013727538068344,0.7005377848499541
+Harmony 30 / graph 20 (paper-like dimensions),30,20,0.012785413903079225,0.0013859533626693463,0.7060313657323829
+Harmony 30 / graph 30,30,30,0.009383071685902904,0.0013546044175613491,0.6733397077483314
