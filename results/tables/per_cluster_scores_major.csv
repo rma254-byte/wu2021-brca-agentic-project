@@ -1,0 +1,14 @@
+leiden_major,n_cells,reference,purity,CyteType,CyteType_agreement,CASSIA,CASSIA_agreement
+0,7638,Endothelial,0.989,Endothelial,match,Endothelial,match
+1,3686,Plasmablast,0.943,Plasmablast,match,Plasmablast,match
+2,6883,CAF,0.923,CAF,match,CAF,match
+3,4626,Epithelial,0.703,Epithelial,match,Epithelial,match
+4,5540,PVL,0.961,PVL,match,PVL,match
+5,16142,Epithelial,1.0,Epithelial,match,Epithelial,match
+6,1161,Epithelial,0.961,Epithelial,match,Epithelial,match
+7,3392,B,0.876,B,match,B,match
+8,9369,Myeloid,0.983,Myeloid,match,Myeloid,match
+9,17297,T/NK,0.992,T/NK,match,T/NK,match
+10,16524,T/NK,0.999,T/NK,match,T/NK,match
+11,7700,Epithelial,0.989,Epithelial,match,Epithelial,match
+12,106,Epithelial,0.991,Epithelial,match,Epithelial,match

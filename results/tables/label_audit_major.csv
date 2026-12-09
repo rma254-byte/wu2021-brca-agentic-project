@@ -1,0 +1,14 @@
+leiden_major,n_cells,reference,purity,CyteType_raw,CyteType_mapped,CASSIA_raw,CASSIA_mapped
+0,7638,Endothelial,0.989,Vascular endothelial cell,Endothelial,Tumor-Associated Endothelial Cells,Endothelial
+1,3686,Plasmablast,0.943,IgG plasma cell,Plasmablast,Plasma Cells (Antibody-Secreting Cells),Plasmablast
+2,6883,CAF,0.923,Cancer-associated fibroblast,CAF,Cancer-Associated Fibroblasts (CAFs),CAF
+3,4626,Epithelial,0.703,Breast carcinoma malignant cell,Epithelial,Proliferating Malignant Breast Epithelial Cells (Cycling Tumor Cells),Epithelial
+4,5540,PVL,0.961,Microvascular pericyte,PVL,Pericytes,PVL
+5,16142,Epithelial,1.0,"Mammary luminal cell, ZG16B-high",Epithelial,Luminal Epithelial Cells (Breast),Epithelial
+6,1161,Epithelial,0.961,Mammary myoepithelial cell,Epithelial,Myoepithelial Cells,Epithelial
+7,3392,B,0.876,B cell,B,B Lymphocytes (B cells),B
+8,9369,Myeloid,0.983,Macrophage,Myeloid,Tumor-Associated Macrophage (TAM),Myeloid
+9,17297,T/NK,0.992,CD4+ conventional T cell,T/NK,CD4+ Naïve/Central Memory T Cells,T/NK
+10,16524,T/NK,0.999,Effector CD8+ T cell,T/NK,CD8+ T Lymphocytes (Cytotoxic T Cells),T/NK
+11,7700,Epithelial,0.989,"Mammary luminal cell, GABRP-high",Epithelial,Malignant Epithelial Cells (Breast Carcinoma Cells),Epithelial
+12,106,Epithelial,0.991,"Mammary luminal cell, CITED1-positive",Epithelial,Malignant Luminal Epithelial Cells (Breast Cancer Cells),Epithelial

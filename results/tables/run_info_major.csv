@@ -1,0 +1,2 @@
+cytetype_version,cassia_version,scanpy_version,cassia_model_id,resolution,number_of_marker_genes,date
+0.21.0,1.4.0,1.12.6,anthropic/claude-sonnet-4.6,0.3,50,2026-12-09

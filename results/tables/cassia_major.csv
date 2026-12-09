@@ -1,0 +1,14 @@
+cluster,main,sub,label
+0,Tumor-Associated Endothelial Cells,,Tumor-Associated Endothelial Cells
+1,Plasma Cells (Antibody-Secreting Cells),,Plasma Cells (Antibody-Secreting Cells)
+2,Cancer-Associated Fibroblasts (CAFs),,Cancer-Associated Fibroblasts (CAFs)
+3,Proliferating Malignant Breast Epithelial Cells (Cycling Tumor Cells),,Proliferating Malignant Breast Epithelial Cells (Cycling Tumor Cells)
+4,Pericytes,,Pericytes
+5,Luminal Epithelial Cells (Breast),,Luminal Epithelial Cells (Breast)
+6,Myoepithelial Cells,,Myoepithelial Cells
+7,B Lymphocytes (B cells),,B Lymphocytes (B cells)
+8,Tumor-Associated Macrophage (TAM),,Tumor-Associated Macrophage (TAM)
+9,CD4+ Naïve/Central Memory T Cells,,CD4+ Naïve/Central Memory T Cells
+10,CD8+ T Lymphocytes (Cytotoxic T Cells),,CD8+ T Lymphocytes (Cytotoxic T Cells)
+11,Malignant Epithelial Cells (Breast Carcinoma Cells),,Malignant Epithelial Cells (Breast Carcinoma Cells)
+12,Malignant Luminal Epithelial Cells (Breast Cancer Cells),,Malignant Luminal Epithelial Cells (Breast Cancer Cells)
