@@ -1,0 +1,13 @@
+setting,celltype,marker_score,n_cells,spearman_rho,p_value
+Baseline,Epithelial cells,epithelial_score,23485,-0.2732256032917983,0.0
+Baseline,Epithelial cells,emt_score,23485,0.2727283802765812,0.0
+Baseline,Epithelial cells,stromal_score,23485,0.33551088567330994,0.0
+Baseline,Mesenchymal cells,epithelial_score,11946,-0.03406334833751969,0.00019629418854386725
+Baseline,Mesenchymal cells,emt_score,11946,0.10878809264826252,8.826048140144006e-33
+Baseline,Mesenchymal cells,stromal_score,11946,0.23764406175054256,5.188287577399133e-153
+lambda=0.5,Epithelial cells,epithelial_score,23485,-0.32240260088755957,0.0
+lambda=0.5,Epithelial cells,emt_score,23485,0.3158954745047228,0.0
+lambda=0.5,Epithelial cells,stromal_score,23485,0.4144551545335044,0.0
+lambda=0.5,Mesenchymal cells,epithelial_score,11946,-0.023743237986300816,0.009454223201449515
+lambda=0.5,Mesenchymal cells,emt_score,11946,0.015389659212042965,0.09257294341425025
+lambda=0.5,Mesenchymal cells,stromal_score,11946,0.10665658624625289,1.4429965108960195e-31

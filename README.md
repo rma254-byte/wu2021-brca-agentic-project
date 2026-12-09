@@ -20,7 +20,9 @@ This repository does two things with the public single-cell data from
 │   ├── figures/                   PNG + PDF of every figure
 │   └── tables/                    CSV of every table, including cached LLM outputs
 ├── scripts/
-│   └── download_data.sh           fetches the GEO file
+│   ├── download_data.sh           fetches the GEO file
+│   ├── sweep_harmony.py           compares Harmony, graph, and UMAP parameters
+│   └── analyze_epithelial_mesenchymal_bridge.py  inspects interface cells and markers
 ├── src/
 │   └── annotation_utils.py        label harmonization and scoring
 └── requirements.txt
@@ -68,6 +70,19 @@ Parameters come from the paper's Methods and from the authors' repository ([Swar
 - All eight lineages in Fig. 1a form distinct populations, and each of the eight Fig. 1b markers (*EPCAM*, *MKI67*, *CD3D*, *CD68*, *MS4A1*, *JCHAIN*, *PECAM1*, *PDGFRB*) is confined to its expected population.
 - Immune and stromal cells mixed across all 26 tumors after integration; cancer epithelial cells kept patient-specific structure, consistent with paper Fig. 1d.
 - Harmony converged in 13 iterations.
+- **Python-only Harmony parameter sweep.** The current baseline already used Harmony's default `theta=2`; it is now specified explicitly. The staged, one-factor-at-a-time sweep varies `theta` (0.5, 1, 2, 4), `sigma` (0.1, 0.2), fixed `lamb` (0.5, 1, 2 versus automatic), PCs (20 and 30), graph neighbors (15, 30, 50, 100), and UMAP `min_dist` / `spread`. It is exploratory, not a factorial search; interactions and random seeds were not tested. Run `python scripts/sweep_harmony.py` for 20 PCs and `python scripts/sweep_harmony.py --pc-count 30` for 30 PCs.
+  - At 30 neighbors, the directed epithelial-mesenchymal kNN edge fraction was 1.48% for the baseline (`PC20`, `theta=2`, `sigma=0.1`, automatic `lamb`), 2.43% for fixed `lamb=0.5`, and 0.94% with 30 PCs.
+  - The endothelial-mesenchymal edge fraction stayed near 0.14% across these settings (about 0.13–0.15%). Neither fixed `lamb` nor UMAP layout settings produced a clear endothelial-mesenchymal bridge.
+  - Increasing `n_neighbors` from 15 to 100 modestly raised epithelial-mesenchymal edge fraction (1.33% to 1.70% at baseline), while endothelial-mesenchymal connectivity remained around 0.13–0.14%. Larger neighborhoods also increase cross-tumor mixing, so that increase alone is not evidence of a biological continuum.
+  - Repeating the integration sweep with 30 PCs reduced epithelial-mesenchymal edges in every matched setting: from 1.48% to 0.94% at baseline and from 2.43% to 1.13% at `lamb=0.5`. Endothelial-mesenchymal edges remained essentially unchanged (about 0.13–0.15%). Mean tumor mixing was also lower with 30 PCs, by roughly 2–3 percentage points.
+
+  These edge fractions are properties of the directed kNN graph, not UMAP coordinates. UMAP `min_dist` and `spread` alter the displayed layout, not the underlying neighbor graph. The PC20 and PC30 parameter tables, direct comparison, and layout comparisons are in `results/tables/harmony_parameter_sweep.csv`, `results/tables/harmony_parameter_sweep_pc30.csv`, `results/tables/harmony_pc20_pc30_comparison.csv`, `results/tables/harmony_neighbors_sweep.csv`, `results/tables/harmony_neighbors_sweep_pc30.csv`, `results/tables/harmony_umap_layout_sweep.csv`, and `results/figures/harmony_umap_layout_sweep.png` / `harmony_umap_layout_sweep_pc30.png`. The earlier theta-only outputs are exploratory; their `theta=0` entry is a no-Harmony PCA control, not a Harmony run with `theta=0`.
+- **Interface-cell follow-up.** `python scripts/analyze_epithelial_mesenchymal_bridge.py` compares the baseline graph with PC20 / `lambda=0.5`, lists cross-group neighbor edges, summarizes interface cells by tumor, and scores epithelial, EMT-associated, and stromal marker programs.
+  - Most directed epithelial-mesenchymal edges join cells from **different tumors**: 98.3% at baseline and 98.7% with `lambda=0.5`. These are expression-space neighbors after integration, not evidence that the cells are physically adjacent within a tumor.
+  - Epithelial interface endpoints occurred in 17 of the 22 tumors containing epithelial cells, but were concentrated: about 69% came from CID4471 and CID4513. With `lambda=0.5`, 59% of epithelial endpoints were author-labeled *Myoepithelial* and 31% *Cancer Basal SC*.
+  - Within the pooled epithelial group, interface endpoints had lower epithelial-marker scores and higher EMT-associated / stromal scores than other epithelial cells. But mesenchymal endpoints showed no corresponding increase in epithelial or EMT scores. This is an asymmetric signal, not clear evidence of a reciprocal epithelial-to-mesenchymal continuum; subtype composition, especially myoepithelial cells, may explain much of the apparent bridge.
+
+  Tables include `bridge_edge_summary.csv`, `bridge_by_tumor.csv`, `bridge_interface_cells.csv`, `bridge_marker_correlations.csv`, and `bridge_marker_score_summary.csv`; plots are `bridge_marker_scores.png` and `bridge_interface_by_tumor.png`.
 - **Where Harmony and CCA differ:**
   - Harmony split the *Mesenchymal* group into two islands: one 99.3% CAFs (6,367 of 6,410 cells), the other 96.3% PVL (5,330 of 5,536).
   - Harmony placed cycling cells beside their own lineage instead of in one proliferative cluster. By lineage the cycling cells are 72% cancer (5,359), 21% T cell (1,528), 6% myeloid (463) and under 1% PVL (50).

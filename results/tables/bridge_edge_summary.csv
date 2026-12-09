@@ -1,0 +1,5 @@
+setting,source_label,target_label,directed_edges,same_tumor_edges,same_tumor_fraction,tumor_pairs,source_tumors,target_tumors
+Baseline,Epithelial cells,Mesenchymal cells,8103,127,0.01567320745402937,142,15,26
+Baseline,Mesenchymal cells,Epithelial cells,8172,146,0.017865883504650026,93,26,17
+lambda=0.5,Epithelial cells,Mesenchymal cells,14225,153,0.010755711775043936,228,16,26
+lambda=0.5,Mesenchymal cells,Epithelial cells,12505,188,0.015033986405437825,169,26,16

@@ -1,0 +1,25 @@
+setting,celltype,marker_score,interface_endpoint,n_cells,median_score,mean_score
+Baseline,Epithelial cells,epithelial_score,False,22341,1.2269657850265503,1.2080652713775635
+Baseline,Epithelial cells,epithelial_score,True,1144,-0.03710629791021347,0.09755980223417282
+Baseline,Epithelial cells,emt_score,False,22341,-0.5679500102996826,-0.41291698813438416
+Baseline,Epithelial cells,emt_score,True,1144,0.013106659054756165,0.2842313051223755
+Baseline,Epithelial cells,stromal_score,False,22341,-0.32331782579421997,-0.2522241771221161
+Baseline,Epithelial cells,stromal_score,True,1144,0.7385891079902649,0.7431020736694336
+Baseline,Mesenchymal cells,epithelial_score,False,8126,-0.5075737237930298,-0.43017640709877014
+Baseline,Mesenchymal cells,epithelial_score,True,3820,-0.5075737237930298,-0.44327986240386963
+Baseline,Mesenchymal cells,emt_score,False,8126,0.5779582262039185,0.674419105052948
+Baseline,Mesenchymal cells,emt_score,True,3820,0.8122783899307251,0.8431061506271362
+Baseline,Mesenchymal cells,stromal_score,False,8126,1.276343584060669,1.579699993133545
+Baseline,Mesenchymal cells,stromal_score,True,3820,2.1134276390075684,2.1292858123779297
+lambda=0.5,Epithelial cells,epithelial_score,False,22046,1.2366430759429932,1.220828652381897
+lambda=0.5,Epithelial cells,epithelial_score,True,1439,-0.001686441944912076,0.1296774446964264
+lambda=0.5,Epithelial cells,emt_score,False,22046,-0.5679500102996826,-0.41751551628112793
+lambda=0.5,Epithelial cells,emt_score,True,1439,-0.02403441071510315,0.21176467835903168
+lambda=0.5,Epithelial cells,stromal_score,False,22046,-0.32331782579421997,-0.2647204101085663
+lambda=0.5,Epithelial cells,stromal_score,True,1439,0.7443541288375854,0.7305036783218384
+lambda=0.5,Mesenchymal cells,epithelial_score,False,6496,-0.5075737237930298,-0.4398091435432434
+lambda=0.5,Mesenchymal cells,epithelial_score,True,5450,-0.5075737237930298,-0.4278794229030609
+lambda=0.5,Mesenchymal cells,emt_score,False,6496,0.6772232055664062,0.7416430115699768
+lambda=0.5,Mesenchymal cells,emt_score,True,5450,0.6463949680328369,0.7125288248062134
+lambda=0.5,Mesenchymal cells,stromal_score,False,6496,1.4428505897521973,1.7354381084442139
+lambda=0.5,Mesenchymal cells,stromal_score,True,5450,1.5661885738372803,1.7792859077453613

@@ -1,0 +1,13 @@
+setting,n_neighbors,min_dist,spread,random_state
+baseline_theta2_lambda_auto_pc20,30,0.1,1.0,42
+baseline_theta2_lambda_auto_pc20,30,0.3,1.0,42
+baseline_theta2_lambda_auto_pc20,30,0.5,1.0,42
+baseline_theta2_lambda_auto_pc20,30,0.1,1.5,42
+baseline_theta2_lambda_auto_pc20,30,0.3,1.5,42
+baseline_theta2_lambda_auto_pc20,30,0.5,1.5,42
+theta2_lambda0.5_pc20,30,0.1,1.0,42
+theta2_lambda0.5_pc20,30,0.3,1.0,42
+theta2_lambda0.5_pc20,30,0.5,1.0,42
+theta2_lambda0.5_pc20,30,0.1,1.5,42
+theta2_lambda0.5_pc20,30,0.3,1.5,42
+theta2_lambda0.5_pc20,30,0.5,1.5,42
