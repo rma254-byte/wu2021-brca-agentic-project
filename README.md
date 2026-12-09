@@ -38,7 +38,7 @@ bash scripts/download_data.sh            # or download by hand, see data/README.
 jupyter lab                              # run notebooks/01 then notebooks/02 from the notebooks/ folder
 ```
 
-Notebook 01 needs roughly 16 GB of RAM and takes 10 to 30 minutes. Notebook 02 needs a CyteType API key and an OpenRouter API key (for CASSIA). Both are read from the environment variables `CYTETYPE_API_KEY` and `OPENROUTER_API_KEY` if set, otherwise the notebook prompts for them. Keys are never written to disk.
+Notebook 01 needs roughly 16 GB of RAM and takes 10 to 30 minutes. Notebook 02 uses the CyteType and CASSIA APIs; see [API setup](#api-setup-for-notebook-02) below before running it.
 
 ## Part 1: Fig. 1a-c
 
@@ -102,6 +102,28 @@ Figures: `results/figures/fig1a_umap_celltypes`, `fig1b_marker_umaps`, `fig1c_tu
 5. **Harmonization.** Free-text labels are mapped to a shared vocabulary by ordered keyword rules in `src/annotation_utils.py`. The full mapping is saved to `results/tables/label_audit_{level}.csv` for manual review.
 6. **Reference.** Each cluster's reference is the majority author label among its cells. Its **purity** (share of cells carrying that label) sets the ceiling for any tool that labels whole clusters.
 
+### API setup for notebook 02
+
+Run notebook 02 from the `notebooks/` directory, after notebook 01. The first run calls the annotation services; successful results are cached in `results/tables/cytetype_{level}.csv` and `cassia_{level}.csv`. Later runs load those files instead of calling the APIs. The notebook prompts for each key if its environment variable is not set.
+
+#### CyteType
+
+1. Sign in at [cytetype.nygen.io/login](https://cytetype.nygen.io/login) with an institutional email address and verify with the emailed code.
+2. In the dashboard, choose **Personal → API keys → Create API key**. Copy the key when it is displayed; it is only shown once.
+3. Paste it at the notebook's `CyteType API key` prompt, or set `CYTETYPE_API_KEY` in your environment before starting Jupyter.
+
+The notebook passes this key directly to CyteType; it does not automatically use a key saved with `cytetype setup`. CyteType offers academic/non-commercial use within its [usage limits](https://docs.nygen.io/CyteType/platform/limits/); commercial use requires a license. See the [CyteType sign-in and API key guide](https://docs.nygen.io/CyteType/getting-started/sign-in/) for details.
+
+#### CASSIA via OpenRouter
+
+1. Create an account at [OpenRouter](https://openrouter.ai/).
+2. Open [Settings → Keys](https://openrouter.ai/settings/keys) and create an API key.
+3. Paste it at the notebook's `OpenRouter API key` prompt, or set `OPENROUTER_API_KEY` in your environment before starting Jupyter.
+
+CASSIA does not issue a separate key for this workflow. The notebook sends requests through OpenRouter using the configured model (`anthropic/claude-sonnet-4.6`); check current model availability, pricing, and your OpenRouter usage limits before running. See the [CASSIA API setup guide](https://docs.cassia.bio/en/docs/r/setting-up-cassia/) and [OpenRouter quickstart](https://openrouter.ai/docs/quickstart).
+
+Keep keys private; do not put them in the notebook or commit them. API calls may incur charges. CyteType receives a blinded AnnData with expression, cluster IDs, UMAP coordinates, and differential-expression results; paper labels, patient IDs, and subtype metadata are removed. CASSIA receives the cluster marker table and study context.
+
 ### Label levels
 
 Set `LEVEL` at the top of notebook 02.
@@ -122,7 +144,7 @@ Collapsed at minor level, because no marker list can recover them: the four SCSu
 | ceiling | cell agreement a perfect cluster-level tool would reach, given cluster purity |
 | share of ceiling | exact agreement divided by ceiling |
 
-Outputs: `results/figures/llm_vs_paper_{level}`, `umap_paper_vs_llm_{level}`, and `results/tables/summary_scores_{level}.csv`, `per_cluster_scores_{level}.csv`.
+Outputs: `results/figures/llm_vs_paper_{level}`, separate `umap_paper_vs_{cytetype|cassia}_{level}` comparisons, and separate `top10_degs_{cytetype|cassia}_{level}` dot plots. Summary tables are saved to `results/tables/summary_scores_{level}.csv` and `per_cluster_scores_{level}.csv`.
 
 ## Software
 
