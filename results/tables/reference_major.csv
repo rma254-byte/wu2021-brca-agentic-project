@@ -1,0 +1,14 @@
+leiden_major,n_cells,reference,purity
+0,7638,Endothelial,0.989
+1,3686,Plasmablast,0.943
+2,6883,CAF,0.923
+3,4626,Epithelial,0.703
+4,5540,PVL,0.961
+5,16142,Epithelial,1.0
+6,1161,Epithelial,0.961
+7,3392,B,0.876
+8,9369,Myeloid,0.983
+9,17297,T/NK,0.992
+10,16524,T/NK,0.999
+11,7700,Epithelial,0.989
+12,106,Epithelial,0.991

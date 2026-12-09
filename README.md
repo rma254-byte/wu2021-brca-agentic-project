@@ -155,7 +155,7 @@ Collapsed at minor level, because no marker list can recover them: the four SCSu
 | ceiling | cell agreement a perfect cluster-level tool would reach, given cluster purity |
 | share of ceiling | exact agreement divided by ceiling |
 
-Outputs: `results/figures/llm_vs_paper_{level}`, separate `umap_paper_vs_{cytetype|cassia}_{level}` comparisons, and separate `top10_degs_{cytetype|cassia}_{level}` dot plots. Summary tables are saved to `results/tables/summary_scores_{level}.csv` and `per_cluster_scores_{level}.csv`.
+Outputs: `results/figures/llm_vs_paper_{level}`, separate `umap_paper_vs_{cytetype|cassia}_{level}` comparisons, and separate `top3_degs_{cytetype|cassia}_{level}` dot plots. Summary tables are saved to `results/tables/summary_scores_{level}.csv` and `per_cluster_scores_{level}.csv`.
 
 ## Software
 

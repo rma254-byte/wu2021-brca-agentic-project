@@ -1,0 +1,14 @@
+cluster,label,cytetype_cellOntologyTerm_leiden_major,cytetype_cellOntologyTermID_leiden_major,cytetype_cellState_leiden_major
+0,Vascular endothelial cell,endothelial cell of vascular tree,CL:0002139,Endothelial junctional and barrier maintenance
+1,IgG plasma cell,IgG plasma cell,CL:0000985,Endoplasmic Reticulum Proteostasis and Unfolded Protein Response
+2,Cancer-associated fibroblast,fibroblast,CL:0000057,Collagenous Matrix Deposition
+3,Breast carcinoma malignant cell,malignant cell,CL:0001064,Mitotic cell-cycle progression
+4,Microvascular pericyte,pericyte,CL:0000669,Extracellular matrix organization and remodeling
+5,"Mammary luminal cell, ZG16B-high",luminal epithelial cell of mammary gland,CL:0002326,Luminal epithelial differentiation and steroid hormone signaling
+6,Mammary myoepithelial cell,basal-myoepithelial cell of mammary gland,CL:0002324,Myoepithelial contractile program
+7,B cell,B cell,CL:0000236,Antigen presentation and MHC class II processing
+8,Macrophage,macrophage,CL:0000235,MHC class II antigen presentation
+9,CD4+ conventional T cell,"CD4-positive, alpha-beta T cell",CL:0000624,Cytoskeletal remodeling and migratory adhesion
+10,Effector CD8+ T cell,"effector CD8-positive, alpha-beta T cell",CL:0001050,TCR-proximal activation signaling
+11,"Mammary luminal cell, GABRP-high",luminal epithelial cell of mammary gland,CL:0002326,Luminal epithelial differentiation and tight-junction barrier program
+12,"Mammary luminal cell, CITED1-positive",luminal epithelial cell of mammary gland,CL:0002326,Secretory Epithelial Differentiation
